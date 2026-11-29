@@ -1,0 +1,15 @@
+[Unit]
+Description=Agente de temperatura MDS
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/mds-temperatura
+Environment=MDS_SENSOR=real
+ExecStart=/usr/bin/python3 /home/pi/mds-temperatura/agente.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
