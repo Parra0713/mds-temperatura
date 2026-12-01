@@ -1,0 +1,6 @@
+# Solo para Windows y Linux de escritorio, con Python 3.9 o superior.
+# En la Raspberry NO se usa este archivo: alla todo se instala con apt.
+# Versiones fijadas a proposito: no cambiar sin avisar en el daily.
+Flask==3.1.0
+PyMySQL==1.1.1
+cryptography
