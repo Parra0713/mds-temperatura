@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperatura en vivo</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+<main>
+  <h1>Temperatura en vivo</h1>
+  <div class="layout">
+    <section id="tarjeta" class="tarjeta principal">
+      <p class="valor"><span id="temperatura">--</span><span class="unidad">&deg;C</span></p>
+      <p class="meta">Humedad: <span id="humedad">--</span> %</p>
+      <p class="meta">Medida hace <span id="hace">--</span> s, por <span id="sensor">--</span></p>
+      <p id="alerta" class="alerta oculto">Temperatura por encima del umbral de {{ umbral }} &deg;C</p>
+    </section>
+    <aside class="tarjeta historial">
+      <h2>Historial</h2>
+      <ul id="lista-historial"></ul>
+    </aside>
+  </div>
+  <p id="estado" class="meta">Conectando...</p>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
