@@ -1,0 +1,14 @@
+[Unit]
+Description=Servidor web de temperatura MDS
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/mds-temperatura
+ExecStart=/usr/bin/python3 /home/pi/mds-temperatura/web/app.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
