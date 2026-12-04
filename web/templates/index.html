@@ -10,12 +10,31 @@
 <main>
   <h1>Temperatura en vivo</h1>
   <div class="layout">
-    <section id="tarjeta" class="tarjeta principal">
-      <p class="valor"><span id="temperatura">--</span><span class="unidad">&deg;C</span></p>
-      <p class="meta">Humedad: <span id="humedad">--</span> %</p>
-      <p class="meta">Medida hace <span id="hace">--</span> s, por <span id="sensor">--</span></p>
-      <p id="alerta" class="alerta oculto">Temperatura por encima del umbral de {{ umbral }} &deg;C</p>
-    </section>
+    <div class="columna">
+      <section id="tarjeta" class="tarjeta">
+        <p class="valor"><span id="temperatura">--</span><span class="unidad">&deg;C</span></p>
+        <p class="meta">Humedad: <span id="humedad">--</span> %</p>
+        <p class="meta">Medida hace <span id="hace">--</span> s, por <span id="sensor">--</span></p>
+        <p id="alerta" class="alerta oculto">Temperatura por encima del umbral de {{ umbral }} &deg;C</p>
+      </section>
+
+      <section class="tarjeta info">
+        <h2>Sobre el proyecto</h2>
+        <p>Sistema embebido que lee la temperatura de un sensor DHT11 conectado a una Raspberry Pi mediante la tarjeta GrovePi+, la guarda en una base de datos MariaDB y la muestra en esta página web, con historial y aviso cuando se supera un umbral.</p>
+        <p class="meta"><strong>Asignatura:</strong> Metodologías de Desarrollo de Software (710011C)</p>
+        <p class="meta"><strong>Profesor:</strong> Leonardo Antonio Bermeo Varón</p>
+        <p class="meta"><strong>Universidad del Valle, 2026</strong></p>
+        <h3>Integrantes</h3>
+        <ul class="integrantes">
+          <li><span>Santiago Medina</span><span>2516361</span></li>
+          <li><span>José Velez</span><span>2243009</span></li>
+          <li><span>Juan Francisco Popo</span><span>2515537</span></li>
+          <li><span>Isabella Benavides Cifuentes</span><span>2410230</span></li>
+          <li><span>José Escalante</span><span>2536195</span></li>
+        </ul>
+      </section>
+    </div>
+
     <aside class="tarjeta historial">
       <h2>Historial</h2>
       <ul id="lista-historial"></ul>
