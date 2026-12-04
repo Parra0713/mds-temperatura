@@ -1,0 +1,33 @@
+# Integracion continua del proyecto MDS. Dueno: Persona 4.
+# Corre en cada Pull Request y en cada merge a main:
+#   1. todas las pruebas con Python 3.12, como en los Windows del equipo
+#   2. compila todo el codigo con Python 3.5, el de la Raspberry,
+#      para atrapar f-strings y otra sintaxis que alla no corre
+name: pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+      - name: Configuracion de ejemplo
+        run: cp config.ejemplo.py config.py
+      - name: Pruebas unitarias y de caja negra
+        run: python -m unittest discover -s tests -v
+
+  python35:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar con Python 3.5 (el de la Raspberry)
+        run: docker run --rm -v "$PWD:/src" -w /src python:3.5-slim python -m compileall -q .
