@@ -1,6 +1,7 @@
 // Frontend del sistema. Dueno: Persona 1.
 // Sin librerias externas y sin CDN: la Raspberry puede no tener salida a internet.
 
+var UMBRAL = null;
 var ultimaFecha = null;
 
 function porId(id) { return document.getElementById(id); }
@@ -21,10 +22,13 @@ function pedir(ruta, alLlegar) {
 }
 
 function pintarActual(d) {
+  UMBRAL = d.umbral;
   porId("temperatura").textContent = d.temperatura.toFixed(1);
   porId("humedad").textContent = (d.humedad === null ? "n/d" : d.humedad.toFixed(0));
   porId("sensor").textContent = d.sensor;
   ultimaFecha = d.tomada_en;
+  porId("tarjeta").className = "tarjeta" + (d.en_alerta ? " caliente" : "");
+  porId("alerta").className = "alerta" + (d.en_alerta ? "" : " oculto");
   actualizarSegundos();
 }
 
@@ -70,6 +74,17 @@ function dibujar(datos) {
     c.lineTo(ancho - der, y(v));
     c.stroke();
     c.fillText(v.toFixed(1), 6, y(v) + 4);
+  }
+
+  // Linea del umbral
+  if (UMBRAL !== null && UMBRAL > min && UMBRAL < max) {
+    c.strokeStyle = "#bf2600";
+    c.setLineDash([4, 4]);
+    c.beginPath();
+    c.moveTo(izq, y(UMBRAL));
+    c.lineTo(ancho - der, y(UMBRAL));
+    c.stroke();
+    c.setLineDash([]);
   }
 
   // Serie de temperatura
